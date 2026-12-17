@@ -153,7 +153,7 @@ if(PHONE){["heroWa","fab"].forEach(i=>$(i).hidden=false);if(PHONE_SHOW){$("phone
 document.querySelectorAll("[data-wa]").forEach(a=>wa(a,a.dataset.wa));
 ["q","mat","sort"].forEach(i=>$(i).addEventListener("input",render));
 setCat("");
-function clock(){const h=Number(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23",timeZone:"Asia/Damascus"}).format(new Date()));$("open").textContent=h>=11&&h<22?"مفتوح هلأ":"مسكّر هلأ"}
+function clock(){const h=Number(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23",timeZone:"Asia/Damascus"}).format(new Date()));$("open").textContent=h>=11&&h<22?"فاتح هلق":"مسكّر هلق"}
 clock();setInterval(clock,60000);
 fetch("settings.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(s=>{RATE=Number(s.rate)||0;if(RATE>5000)RATE/=100;if(ITEMS.length)render()}).catch(()=>{});
 fetch("products.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
